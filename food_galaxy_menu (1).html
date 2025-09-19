@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Galaxy - Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: white;
+            line-height: 1.6;
+        }
+
+        .menu-book {
+            max-width: 900px;
+            margin: 0 auto;
+            background: black;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            border: 2px solid #333;
+        }
+
+        .cover-page {
+            text-align: center;
+            padding: 80px 40px;
+            background: linear-gradient(45deg, #000000, #2a2a2a, #000000);
+            border-bottom: 3px solid gold;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: bold;
+            color: gold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: white;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .decorative-line {
+            width: 200px;
+            height: 2px;
+            background: gold;
+            margin: 20px auto;
+        }
+
+        .menu-page {
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid gold;
+        }
+
+        .category-title {
+            font-size: 2.5rem;
+            color: gold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .menu-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: gold;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #444;
+            letter-spacing: 1px;
+        }
+
+        .menu-items {
+            display: grid;
+            gap: 15px;
+        }
+
+        .menu-item {
+            padding: 12px 0;
+            border-bottom: 1px dotted #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 1.1rem;
+            color: white;
+            text-transform: capitalize;
+        }
+
+        .item-description {
+            font-size: 0.9rem;
+            color: #ccc;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        .item-price {
+            font-size: 1.2rem;
+            color: gold;
+            font-weight: bold;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .navigation {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 10px 15px;
+            background: gold;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+
+        .nav-btn:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .navigation {
+                position: static;
+                flex-direction: row;
+                justify-content: center;
+                margin: 20px 0;
+                flex-wrap: wrap;
+            }
+        }
+
+        .special-highlight {
+            background: linear-gradient(90deg, rgba(255,215,0,0.1), transparent);
+            padding: 15px;
+            border-left: 4px solid gold;
+            margin: 10px 0;
+        }
+
+        .combo-highlight {
+            background: linear-gradient(90deg, rgba(255,215,0,0.05), transparent);
+            border-left: 2px solid gold;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-book">
+        <!-- Home Page -->
+        <div class="page active" id="home">
+            <div class="cover-page">
+                <nav class="navbar bg-body-tertiary">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="logo.png" alt="Bootstrap" width="300" height="240">
+    </a>
+  </div>
+</nav>
+                <div class="logo">FOOD GALAXY</div>
+                <div class="decorative-line"></div>
+                <div class="tagline">A Universe of Flavors</div>
+                <div class="decorative-line"></div>
+                <p style="font-size: 1.2rem; margin-top: 30px;">Experience Culinary Excellence</p>
+                <p style="font-size: 1rem; margin-top: 20px; color: #ccc;">Authentic • Fresh • Delicious</p>
+            </div>
+        </div>
+
+        <!-- Biryani Page -->
+        <div class="page" id="biryani">
+            <div class="menu-page">
+                <div class="page-header">
+                    <div class="category-title">Signature Biryani</div>
+                </div>
+                <div class="menu-section">
+                    <div class="menu-items">
+                        <div class="menu-item special-highlight">
+                            <div class="item-info">
+                                <div class="item-name">Chicken Bum Biryani</div>
+                                <div class="item-description">Aromatic basmati rice with tender chicken pieces</div>
+                            </div>
+                            <div class="item-price">₹289</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Chicken Fry Biryani</div>
+                            </div>
+                            <div class="item-price">₹319</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Special Chicken Biryani</div>
+                            </div>
+                            <div class="item-price">₹379</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Lollypop Biryani</div>
+                            </div>
+                            <div class="item-price">₹389</div>
+                        </div>
+                        <div class="menu-item special-highlight">
+                            <div class="item-info">
+                                <div class="item-name">Mutton Bum Biryani</div>
+                                <div class="item-description">Premium mutton with fragrant spices</div>
+                            </div>
+                            <div class="item-price">₹499</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Mutton Fry Biryani</div>
+                            </div>
+                            <div class="item-price">₹399</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Mutton Ghee Roast Biryani</div>
+                            </div>
+                            <div class="item-price">₹429</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Mutton Mughlai Biryani</div>
+                            </div>
+                            <div class="item-price">₹419</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Mutton Afghani Biryani</div>
+                            </div>
+                            <div class="item-price">₹429</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Fish Biryani</div>
+                            </div>
+                            <div class="item-price">₹449</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Prawns Biryani</div>
+                            </div>
+                            <div class="item-price">₹469</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Joint Biryani</div>
+                            </div>
+                            <div class="item-price">₹409</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Wings Biryani</div>
+                            </div>
+                            <div class="item-price">₹379</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Starters Page -->
+        <div class="page" id="starters">
+            <div class="menu-page">
+                <div class="page-header">
+                    <div class="category-title">Starters</div>
+                </div>
+                <div class="two-column">
+                    <div class="menu-section">
+                        <div class="section-title">Veg Starters</div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Paneer 65</div>
+                                </div>
+                                <div class="item-price">₹299</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Veg 65 Baby Corn</div>
+                                </div>
+                                <div class="item-price">₹309</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Veg 65 Mushroom</div>
+                                </div>
+                                <div class="item-price">₹319</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Manchurian Baby Corn</div>
+                                </div>
+                                <div class="item-price">₹309</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Manchurian Paneer</div>
+                                </div>
+                                <div class="item-price">₹309</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Manchurian Mushroom</div>
+                                </div>
+                                <div class="item-price">₹319</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Crispy Corn Chilli Pepper</div>
+                                </div>
+                                <div class="item-price">₹319</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-section">
+                        <div class="section-title">Non-Veg Starters</div>
+                        <div class="menu-items">
+                            <div class="menu-item special-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Chicken 65</div>
+                                </div>
+                                <div class="item-price">₹359</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Chilli Chicken</div>
+                                </div>
+                                <div class="item-price">₹369</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Pepper Chicken</div>
+                                </div>
+                                <div class="item-price">₹369</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Dragon Chicken</div>
+                                </div>
+                                <div class="item-price">₹379</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Chicken Majestic</div>
+                                </div>
+                                <div class="item-price">₹389</div>
+                            </div>
+                            <div class="menu-item special-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Special Cashew Chicken</div>
+                                </div>
+                                <div class="item-price">₹389</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Tandoori Chicken Tikka</div>
+                                </div>
+                                <div class="item-price">₹369</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Tandoori Chicken Half</div>
+                                </div>
+                                <div class="item-price">₹349</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Tandoori Chicken Full</div>
+                                </div>
+                                <div class="item-price">₹569</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Murgh Malai Tikka</div>
+                                </div>
+                                <div class="item-price">₹369</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">BBQ Chicken</div>
+                                </div>
+                                <div class="item-price">₹359</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Tangdi Kabab</div>
+                                </div>
+                                <div class="item-price">₹439</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chicken Page -->
+        <div class="page" id="chicken">
+            <div class="menu-page">
+                <div class="page-header">
+                    <div class="category-title">Fried Chicken Specials</div>
+                </div>
+                <div class="two-column">
+                    <div class="menu-section">
+                        <div class="section-title">Fried Chicken</div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Fried Chicken 1 Pc</div>
+                                    <div class="item-description">Small dip mayo + tomato ketchup</div>
+                                </div>
+                                <div class="item-price">₹139</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Crispy Chicken Wings 3 Pcs</div>
+                                    <div class="item-description">Small dip mayo + tomato ketchup</div>
+                                </div>
+                                <div class="item-price">₹179</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Crispy Boneless Chicken Small</div>
+                                    <div class="item-description">Small dip mayo + tomato ketchup</div>
+                                </div>
+                                <div class="item-price">₹189</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Crispy Boneless Chicken Medium</div>
+                                    <div class="item-description">Small dip mayo + tomato ketchup</div>
+                                </div>
+                                <div class="item-price">₹239</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Crispy Boneless Chicken Large</div>
+                                    <div class="item-description">Small dip mayo + tomato ketchup</div>
+                                </div>
+                                <div class="item-price">₹289</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Mini Cut 3 Pcs</div>
+                                    <div class="item-description">Small dip mayo + tomato ketchup</div>
+                                </div>
+                                <div class="item-price">₹219</div>
+                            </div>
+                            <div class="menu-item special-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Chicken Platter Combo</div>
+                                    <div class="item-description">Wings 2pcs + chicken 2pcs + boneless mini pcs</div>
+                                </div>
+                                <div class="item-price">319</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-section">
+                        <div class="section-title">Fried Chicken Combo</div>
+                        <div class="menu-items">
+                            <div class="menu-item combo-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Fried Chicken 2 Pcs Combo</div>
+                                    <div class="item-description">Small dip mayo + ketchup, 200ml drink + small fries</div>
+                                </div>
+                                <div class="item-price">₹254</div>
+                            </div>
+                            <div class="menu-item combo-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Fried Chicken 3 Pcs Combo</div>
+                                    <div class="item-description">Medium dip mayo + ketchup, 200ml drink + small fries + bread</div>
+                                </div>
+                                <div class="item-price">₹319</div>
+                            </div>
+                            <div class="menu-item combo-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Fried Chicken 5 Pcs Combo</div>
+                                    <div class="item-description">2 medium dip mayo + ketchup, 600ml drink + medium fries + bread</div>
+                                </div>
+                                <div class="item-price">₹479</div>
+                            </div>
+                            <div class="menu-item special-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Fried Chicken 8 Pcs Combo</div>
+                                    <div class="item-description">3 medium dip mayo + ketchup, 600ml + 200ml drink + large fries + bread</div>
+                                </div>
+                                <div class="item-price">₹714</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desserts Page -->
+        <div class="page" id="desserts">
+            <div class="menu-page">
+                <div class="page-header">
+                    <div class="category-title">Desserts & Pastries</div>
+                </div>
+                <div class="two-column">
+                    <div class="menu-section">
+                        <div class="section-title">Desserts</div>
+                        <div class="menu-items">
+                            <div class="menu-item special-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Kaddu Kheer</div>
+                                </div>
+                                <div class="item-price">₹179</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Double Ka Meetha</div>
+                                </div>
+                                <div class="item-price">₹169</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Apricot Delight</div>
+                                </div>
+                                <div class="item-price">₹219</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Qurbani Ka Meetha</div>
+                                </div>
+                                <div class="item-price">₹169</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">(with vanilla scoop)</div>
+                                </div>
+                                <div class="item-price">₹209</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-section">
+                        <div class="section-title">Pastries</div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Red Velvet</div>
+                                </div>
+                                <div class="item-price">₹129</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Pineapple</div>
+                                </div>
+                                <div class="item-price">₹115</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Blueberry</div>
+                                </div>
+                                <div class="item-price">₹115</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Vanilla</div>
+                                </div>
+                                <div class="item-price">₹109</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Butter Scotch</div>
+                                </div>
+                                <div class="item-price">₹119</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Vancho</div>
+                                </div>
+                                <div class="item-price">₹119</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Chocolate</div>
+                                </div>
+                                <div class="item-price">₹129</div>
+                            </div>
+                            <div class="menu-item special-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Black Forest</div>
+                                </div>
+                                <div class="item-price">₹129</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fast Food Page -->
+        <div class="page" id="fastfood">
+            <div class="menu-page">
+                <div class="page-header">
+                    <div class="category-title">Fast Food & Pastas</div>
+                </div>
+                <div class="two-column">
+                    <div class="menu-section">
+                        <div class="section-title">Fast Food</div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Veg Noodles</div>
+                                </div>
+                                <div class="item-price">₹149</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Egg Noodles</div>
+                                </div>
+                                <div class="item-price">₹159</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Chicken Noodles</div>
+                                </div>
+                                <div class="item-price">₹189</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Veg Fried Rice</div>
+                                </div>
+                                <div class="item-price">₹149</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Egg Fried Rice</div>
+                                </div>
+                                <div class="item-price">₹159</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Chicken Fried Rice</div>
+                                </div>
+                                <div class="item-price">₹189</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Veg Manchurian</div>
+                                </div>
+                                <div class="item-price">₹149</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Egg Manchurian</div>
+                                </div>
+                                <div class="item-price">₹159</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Chicken Manchurian</div>
+                                </div>
+                                <div class="item-price">₹189</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-section">
+                        <div class="section-title">Pastas</div>
+                        <div class="menu-items">
+                            <div class="menu-item special-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Pasta Veg with Arrabiata Sauce</div>
+                                    <div class="item-description">Red sauce</div>
+                                </div>
+                                <div class="item-price">₹179</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Pasta Veg with Alfredo Sauce</div>
+                                    <div class="item-description">White sauce</div>
+                                </div>
+                                <div class="item-price">₹189</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Pasta Veg with Rosatella Sauce</div>
+                                    <div class="item-description">Mix sauce</div>
+                                </div>
+                                <div class="item-price">₹199</div>
+                            </div>
+                            <div class="menu-item special-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Pasta Chicken with Arrabiata Sauce</div>
+                                    <div class="item-description">Red sauce</div>
+                                </div>
+                                <div class="item-price">₹209</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Pasta Chicken with Alfredo Sauce</div>
+                                    <div class="item-description">White sauce</div>
+                                </div>
+                                <div class="item-price">₹219</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Pasta Chicken with Rosatella Sauce</div>
+                                    <div class="item-description">Mix sauce</div>
+                                </div>
+                                <div class="item-price">₹229</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Momos Page -->
+        <div class="page" id="momos">
+            <div class="menu-page">
+                <div class="page-header">
+                    <div class="category-title">Momos & Quick Bites</div>
+                </div>
+                <div class="two-column">
+                    <div class="menu-section">
+                        <div class="section-title">Momos</div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Veg Momo Fried</div>
+                                </div>
+                                <div class="item-price">₹149</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Veg Momo Steamed</div>
+                                </div>
+                                <div class="item-price">₹159</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Paneer Momo Fried</div>
+                                </div>
+                                <div class="item-price">₹189</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Paneer Momo Steamed</div>
+                                </div>
+                                <div class="item-price">₹199</div>
+                            </div>
+                            <div class="menu-item special-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Chicken Momo Fried</div>
+                                </div>
+                                <div class="item-price">₹189</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Chicken Momo Steamed</div>
+                                </div>
+                                <div class="item-price">₹199</div>
+                            </div>
+                        </div>
+                        <div class="section-title" style="margin-top: 30px;">Snack Box</div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">French Fries</div>
+                                </div>
+                                <div class="item-price">₹149</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Peri Peri Fries</div>
+                                </div>
+                                <div class="item-price">₹159</div>
+                            </div>
+                            <div class="menu-item special-highlight">
+                                <div class="item-info">
+                                    <div class="item-name">Chicken Loaded Fries</div>
+                                </div>
+                                <div class="item-price">₹259</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-section">
+                        <div class="section-title">Lollipops</div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Potato Lollipop</div>
+                                </div>
+                                <div class="item-price">₹119</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Chicken Lollipop</div>
+                                </div>
+                                <div class="item-price">₹169</div>
+                            </div>
+                        </div>
+                        <div class="section-title" style="margin-top: 30px;">Sandwiches</div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Veg Grill Sandwich</div>
+                                </div>
+                                <div class="item-price">₹139</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Egg Grill Sandwich</div>
+                                </div>
+                                <div class="item-price">₹159</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Chicken Grill Sandwich</div>
+                                </div>
+                                <div class="item-price">₹169</div>
+                            </div>
+                        </div>
+                        <div class="section-title" style="margin-top: 30px;">Frankies & Burgers</div>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Veg Frankie</div>
+                                </div>
+                                <div class="item-price">₹129</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Egg Frankie</div>
+                                </div>
+                                <div class="item-price">₹139</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Chicken Frankie</div>
+                                </div>
+                                <div class="item-price">₹169</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Cottage Cheese Frankie</div>
+                                </div>
+                                <div class="item-price">₹169</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Cocktail Veg Burger</div>
+                                </div>
+                                <div class="item-price">₹139</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Cocktail Egg Burger</div>
+                                </div>
+                                <div class="item-price">₹149</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <div class="item-name">Cocktail Chicken Burger</div>
+                                </div>
+                                <div class="item-price">₹159</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-btn" onclick="showPage('home')">Home</button>
+        <button class="nav-btn" onclick="showPage('biryani')">Biryani</button>
+        <button class="nav-btn" onclick="showPage('starters')">Starters</button>
+        <button class="nav-btn" onclick="showPage('chicken')">Chicken</button>
+        <button class="nav-btn" onclick="showPage('desserts')">Desserts</button>
+        <button class="nav-btn" onclick="showPage('fastfood')">Fast Food</button>
+        <button class="nav-btn" onclick="showPage('momos')">Momos</button>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Add smooth transitions
+        document.addEventListener('DOMContentLoaded', function() {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.style.transition = 'opacity 0.5s ease-in-out';
+            });
+        });
+    </script>
+</body>
+</html>
